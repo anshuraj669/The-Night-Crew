@@ -1,0 +1,88 @@
+{
+  "total": 8,
+  "p": 1,
+  "ps": 500,
+  "paging": { "pageIndex": 1, "pageSize": 500, "total": 8 },
+  "issues": [
+    {
+      "key": "AZsample-0008",
+      "rule": "typescript:S1135",
+      "severity": "INFO",
+      "type": "CODE_SMELL",
+      "component": "demo-repo:src/orders/refund.ts",
+      "line": 12,
+      "message": "Complete the task associated to this \"TODO\" comment.",
+      "impacts": [{ "softwareQuality": "MAINTAINABILITY", "severity": "INFO" }]
+    },
+    {
+      "key": "AZsample-0005",
+      "rule": "typescript:S1764",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "component": "demo-repo:src/cart/discount.ts",
+      "line": 27,
+      "message": "Correct one of the identical sub-expressions on both sides of operator \"===\".",
+      "impacts": [{ "softwareQuality": "RELIABILITY", "severity": "MEDIUM" }]
+    },
+    {
+      "key": "AZsample-0001",
+      "rule": "tssecurity:S3649",
+      "severity": "BLOCKER",
+      "type": "VULNERABILITY",
+      "component": "demo-repo:src/db/users.ts",
+      "line": 41,
+      "message": "Change this code to not construct SQL queries directly from user-controlled data.",
+      "impacts": [{ "softwareQuality": "SECURITY", "severity": "BLOCKER" }]
+    },
+    {
+      "key": "AZsample-0006",
+      "rule": "typescript:S3776",
+      "severity": "CRITICAL",
+      "type": "CODE_SMELL",
+      "component": "demo-repo:src/orders/checkout.ts",
+      "line": 58,
+      "message": "Refactor this function to reduce its Cognitive Complexity from 27 to the 15 allowed.",
+      "impacts": [{ "softwareQuality": "MAINTAINABILITY", "severity": "HIGH" }]
+    },
+    {
+      "key": "AZsample-0004",
+      "rule": "typescript:S3923",
+      "severity": "MAJOR",
+      "type": "BUG",
+      "component": "demo-repo:src/shipping/rates.ts",
+      "line": 73,
+      "message": "Remove this conditional structure or edit its code blocks so that they're not all the same.",
+      "impacts": [{ "softwareQuality": "RELIABILITY", "severity": "MEDIUM" }]
+    },
+    {
+      "key": "AZsample-0003",
+      "rule": "typescript:S2189",
+      "severity": "BLOCKER",
+      "type": "BUG",
+      "component": "demo-repo:src/jobs/poller.ts",
+      "line": 19,
+      "message": "Correct this loop's end condition so that it can be reached.",
+      "impacts": [{ "softwareQuality": "RELIABILITY", "severity": "BLOCKER" }]
+    },
+    {
+      "key": "AZsample-0007",
+      "rule": "typescript:S1128",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "component": "demo-repo:src/index.ts",
+      "line": 3,
+      "message": "Remove this unused import of 'formatDate'.",
+      "impacts": [{ "softwareQuality": "MAINTAINABILITY", "severity": "LOW" }]
+    },
+    {
+      "key": "AZsample-0002",
+      "rule": "typescript:S4830",
+      "severity": "CRITICAL",
+      "type": "VULNERABILITY",
+      "component": "demo-repo:src/http/client.ts",
+      "line": 15,
+      "message": "Enable server certificate validation on this SSL/TLS connection.",
+      "impacts": [{ "softwareQuality": "SECURITY", "severity": "HIGH" }]
+    }
+  ]
+}

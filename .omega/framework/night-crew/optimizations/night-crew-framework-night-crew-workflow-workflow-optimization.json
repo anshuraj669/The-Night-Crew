@@ -1,0 +1,43 @@
+{
+  "agents": [
+    "../agents/night-crew.json"
+  ],
+  "candidates": [
+    {
+      "agents": [
+        "../agents/night-crew.json"
+      ],
+      "description": "Baseline candidate generated from a code-first Omega workflow.",
+      "id": "night-crew-workflow-baseline",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "bundleId": "night-crew-framework",
+            "role": "baseline",
+            "workflowId": "night-crew-workflow"
+          }
+        }
+      },
+      "workflow": "../workflows/night-crew-workflow.json"
+    }
+  ],
+  "constraints": {
+    "maxFailedSuites": 0,
+    "minImprovement": 0,
+    "minScore": 1,
+    "requireAllPassed": true
+  },
+  "id": "night-crew-framework-night-crew-workflow-workflow-optimization",
+  "metadata": {
+    "omega": {
+      "framework": {
+        "bundleId": "night-crew-framework",
+        "optimizer": "workflow",
+        "workflowId": "night-crew-workflow"
+      }
+    }
+  },
+  "workflowEvalSuites": [
+    "../workflow-evals/night-crew-framework-night-crew-workflow-workflow-eval.json"
+  ]
+}

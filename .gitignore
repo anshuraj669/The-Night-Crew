@@ -1,0 +1,28 @@
+# Omega local state (Studio key, conversations); keep the generated framework files
+.omega/*
+!.omega/first-run.json
+!.omega/first-run-evidence.json
+!.omega/framework/
+
+# Dependencies and build output
+node_modules/
+dist/
+*.tsbuildinfo
+coverage/
+
+# Secrets: never commit; .env.example is the template
+.env
+.env.*
+!.env.example
+
+# Night Crew run output (nightly reports, Tirion -o logs)
+reports/
+*.log
+
+# Target repo the crew fixes
+demo-repo/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store

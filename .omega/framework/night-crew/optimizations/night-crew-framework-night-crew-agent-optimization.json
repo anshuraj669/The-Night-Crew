@@ -1,0 +1,38 @@
+{
+  "candidates": [
+    {
+      "description": "Baseline candidate generated from a code-first Omega agent.",
+      "id": "night-crew-baseline",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "agentId": "night-crew",
+            "bundleId": "night-crew-framework",
+            "role": "baseline"
+          }
+        }
+      },
+      "spec": "../agents/night-crew.json"
+    }
+  ],
+  "constraints": {
+    "maxFailedScenarios": 0,
+    "maxFailedSuites": 0,
+    "minImprovement": 0,
+    "minScore": 1,
+    "requireAllPassed": true
+  },
+  "evalSuites": [
+    "../evals/night-crew-framework-night-crew-agent-eval.json"
+  ],
+  "id": "night-crew-framework-night-crew-agent-optimization",
+  "metadata": {
+    "omega": {
+      "framework": {
+        "agentId": "night-crew",
+        "bundleId": "night-crew-framework",
+        "optimizer": "agent"
+      }
+    }
+  }
+}
