@@ -10,7 +10,7 @@
       "severity": "INFO",
       "type": "CODE_SMELL",
       "component": "demo-repo:src/orders/refund.ts",
-      "line": 12,
+      "line": 11,
       "message": "Complete the task associated to this \"TODO\" comment.",
       "impacts": [{ "softwareQuality": "MAINTAINABILITY", "severity": "INFO" }]
     },
@@ -20,7 +20,7 @@
       "severity": "MAJOR",
       "type": "BUG",
       "component": "demo-repo:src/cart/discount.ts",
-      "line": 27,
+      "line": 14,
       "message": "Correct one of the identical sub-expressions on both sides of operator \"===\".",
       "impacts": [{ "softwareQuality": "RELIABILITY", "severity": "MEDIUM" }]
     },
@@ -40,7 +40,7 @@
       "severity": "CRITICAL",
       "type": "CODE_SMELL",
       "component": "demo-repo:src/orders/checkout.ts",
-      "line": 58,
+      "line": 17,
       "message": "Refactor this function to reduce its Cognitive Complexity from 27 to the 15 allowed.",
       "impacts": [{ "softwareQuality": "MAINTAINABILITY", "severity": "HIGH" }]
     },
@@ -50,7 +50,7 @@
       "severity": "MAJOR",
       "type": "BUG",
       "component": "demo-repo:src/shipping/rates.ts",
-      "line": 73,
+      "line": 10,
       "message": "Remove this conditional structure or edit its code blocks so that they're not all the same.",
       "impacts": [{ "softwareQuality": "RELIABILITY", "severity": "MEDIUM" }]
     },

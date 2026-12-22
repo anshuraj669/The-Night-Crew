@@ -1,0 +1,2 @@
+# No trailing slash: Night Crew links node_modules in as a symlink.
+node_modules

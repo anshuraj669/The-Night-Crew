@@ -20,7 +20,7 @@ reports/
 *.log
 
 # Target repo the crew fixes
-demo-repo/
+/demo-repo/
 
 # Editor / OS
 .vscode/
