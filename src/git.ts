@@ -23,6 +23,11 @@ export function tryGit(repo: string, ...args: string[]): Promise<RunResult> {
   });
 }
 
+/** The checked-out branch's name; throws when HEAD is detached. */
+export function currentBranch(repo: string): Promise<string> {
+  return git(repo, "symbolic-ref", "--short", "HEAD");
+}
+
 /** Runs git in `repo`, returns its trimmed output and throws when it fails. */
 export async function git(repo: string, ...args: string[]): Promise<string> {
   const { exitCode, output } = await tryGit(repo, ...args);

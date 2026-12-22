@@ -1,0 +1,26 @@
+{
+  "AZsample-0001": [{ "issueStatus": "resolved", "gate": { "status": "OK", "failedConditions": [] } }],
+  "AZsample-0002": [{ "issueStatus": "resolved", "gate": { "status": "OK", "failedConditions": [] } }],
+  "AZsample-0003": [
+    { "issueStatus": "open", "gate": { "status": "OK", "failedConditions": [] } },
+    { "issueStatus": "resolved", "gate": { "status": "OK", "failedConditions": [] } }
+  ],
+  "AZsample-0005": [
+    {
+      "issueStatus": "resolved",
+      "gate": {
+        "status": "ERROR",
+        "failedConditions": [{ "metric": "new_coverage", "comparator": "LT", "threshold": "80", "actual": "50.0" }]
+      }
+    },
+    {
+      "issueStatus": "resolved",
+      "gate": {
+        "status": "ERROR",
+        "failedConditions": [{ "metric": "new_coverage", "comparator": "LT", "threshold": "80", "actual": "75.0" }]
+      }
+    }
+  ],
+  "AZsample-0007": [{ "issueStatus": "not-found", "gate": { "status": "OK", "failedConditions": [] } }],
+  "AZsample-0008": [{ "issueStatus": "resolved", "gate": { "status": "NONE", "failedConditions": [] } }]
+}

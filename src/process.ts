@@ -10,6 +10,7 @@ export type RunResult = {
 export type RunOptions = {
   cwd: string;
   timeoutMs: number;
+  /** Added to the inherited environment; the only way to pass on a hidden variable. */
   env?: Readonly<Record<string, string>>;
 };
 
@@ -31,10 +32,11 @@ const HIDDEN_ENV = [
 
 /** Runs a program without a shell. Never rejects: failures to start are reported in the result. */
 export function run(command: string, args: readonly string[], options: RunOptions): Promise<RunResult> {
-  const env = { ...process.env, ...options.env };
+  const env = { ...process.env };
   for (const name of HIDDEN_ENV) {
     delete env[name];
   }
+  Object.assign(env, options.env);
 
   return new Promise((resolve) => {
     let output = "";

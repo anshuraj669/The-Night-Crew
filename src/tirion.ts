@@ -77,15 +77,20 @@ function statusOf(exitCode: number | null): TirionResult["status"] {
   return exitCode === 1 ? "failed" : "error";
 }
 
+/** The fake runner without waits when DRY_RUN=1, otherwise the real one. */
+export async function defaultTirionDeps(): Promise<TirionDeps> {
+  return process.env.DRY_RUN === "1" ? { runner: await createFakeRunner(), sleep: async () => {} } : {};
+}
+
 type Edit = { file: string; find: string; replace: string };
 
 /**
  * An offline stand-in for Tirion. fixtures/tirion-results.json lists each issue's exit codes, one
- * per attempt; on 0 it makes that issue's edit from fixtures/tirion-edits.json.
+ * per attempt; on each 0 it makes that issue's next edit from fixtures/tirion-edits.json.
  */
 export async function createFakeRunner(): Promise<TirionRunner> {
   const results = await readFixture<Record<string, number[]>>("tirion-results.json");
-  const edits = await readFixture<Record<string, Edit>>("tirion-edits.json");
+  const edits = await readFixture<Record<string, Edit[]>>("tirion-edits.json");
   const attempts = new Map<string, number>();
 
   return async ({ repo, prompt, outFile }) => {
@@ -97,7 +102,8 @@ export async function createFakeRunner(): Promise<TirionRunner> {
     if (exitCode === undefined) {
       return { exitCode: null, output: `no fake result for "${key}", attempt ${attempt + 1}` };
     }
-    const edit = edits[key];
+    const editIndex = results[key]?.slice(0, attempt).filter((code) => code === 0).length ?? 0;
+    const edit = edits[key]?.[editIndex];
     if (exitCode === 0 && edit) {
       const file = path.join(repo, edit.file);
       const source = await readFile(file, "utf8");

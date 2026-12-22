@@ -8,6 +8,7 @@
     "test": "node --import tsx --test test/*.test.ts",
     "triage": "DRY_RUN=1 tsx src/triage-cli.ts",
     "fix": "node --env-file-if-exists=.env --import tsx src/fix-cli.ts",
+    "crew": "node --env-file-if-exists=.env --import tsx src/crew-cli.ts",
     "validate": "omega validate --spec omega.agent.json --json",
     "workflow": "omega workflow run omega.workflow.json --input \"hello\" --json",
     "framework": "omega framework check .omega/framework/*/omega.framework.json --json",

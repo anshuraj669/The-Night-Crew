@@ -1,32 +1,54 @@
 {
-  "AZsample-0001": {
-    "file": "src/db/users.ts",
-    "find": "WHERE email = '${email}' LIMIT ${MAX_RESULTS}`);",
-    "replace": "WHERE email = ? LIMIT ?`, [email, MAX_RESULTS]);"
-  },
-  "AZsample-0002": {
-    "file": "src/http/client.ts",
-    "find": "rejectUnauthorized: false",
-    "replace": "rejectUnauthorized: true"
-  },
-  "AZsample-0003": {
-    "file": "src/jobs/poller.ts",
-    "find": "    await sleep(options.delayMs);\n",
-    "replace": "    attempts += 1;\n    await sleep(options.delayMs);\n"
-  },
-  "AZsample-0005": {
-    "file": "src/cart/discount.ts",
-    "find": "cart.currency === cart.currency",
-    "replace": "cart.currency === coupon.currency"
-  },
-  "AZsample-0007": {
-    "file": "src/index.ts",
-    "find": "import { formatDate, formatMoney }",
-    "replace": "import { formatMoney }"
-  },
-  "AZsample-0008": {
-    "file": "src/orders/refund.ts",
-    "find": "  // TODO: refund nothing when the order was delivered more than 60 days ago.\n",
-    "replace": "  if (order.deliveredDaysAgo > 60) {\n    return 0;\n  }\n"
-  }
+  "AZsample-0001": [
+    {
+      "file": "src/db/users.ts",
+      "find": "WHERE email = '${email}' LIMIT ${MAX_RESULTS}`);",
+      "replace": "WHERE email = ? LIMIT ?`, [email, MAX_RESULTS]);"
+    }
+  ],
+  "AZsample-0002": [
+    {
+      "file": "src/http/client.ts",
+      "find": "rejectUnauthorized: false",
+      "replace": "rejectUnauthorized: true"
+    }
+  ],
+  "AZsample-0003": [
+    {
+      "file": "src/jobs/poller.ts",
+      "find": "  while (attempts < options.maxAttempts) {\n",
+      "replace": "  if (options.maxAttempts <= 0) {\n    return status;\n  }\n  while (attempts < options.maxAttempts) {\n"
+    },
+    {
+      "file": "src/jobs/poller.ts",
+      "find": "    await sleep(options.delayMs);\n",
+      "replace": "    attempts += 1;\n    await sleep(options.delayMs);\n"
+    }
+  ],
+  "AZsample-0005": [
+    {
+      "file": "src/cart/discount.ts",
+      "find": "cart.currency === cart.currency",
+      "replace": "cart.currency === coupon.currency"
+    },
+    {
+      "file": "test/shop.test.ts",
+      "find": "  assert.equal(applyCoupon({ total: 40, currency: \"USD\" }, coupon), 40);\n",
+      "replace": "  assert.equal(applyCoupon({ total: 40, currency: \"USD\" }, coupon), 40);\n  assert.equal(applyCoupon({ total: 100, currency: \"EUR\" }, coupon), 100);\n"
+    }
+  ],
+  "AZsample-0007": [
+    {
+      "file": "src/index.ts",
+      "find": "import { formatDate, formatMoney }",
+      "replace": "import { formatMoney }"
+    }
+  ],
+  "AZsample-0008": [
+    {
+      "file": "src/orders/refund.ts",
+      "find": "  // TODO: refund nothing when the order was delivered more than 60 days ago.\n",
+      "replace": "  if (order.deliveredDaysAgo > 60) {\n    return 0;\n  }\n"
+    }
+  ]
 }
